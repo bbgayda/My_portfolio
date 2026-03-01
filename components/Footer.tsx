@@ -6,93 +6,91 @@ import { siteConfig } from "@/lib/siteConfig";
 
 export default function Footer() {
   return (
-    <footer className="bg-neutral-50">
+    <footer style={{ background: "#3B0018" }}>
+      {/* Pink gradient top bar */}
+      <div className="divider-warm" />
+
       <div className="section-padding py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Left - Tagline */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+          {/* Brand */}
           <div>
-            <Link href="/" className="text-2xl font-serif font-bold">
-              <span className="gradient-text">Chidiogo</span>
-            </Link>
-            <p className="mt-3 text-neutral-500 text-sm leading-relaxed max-w-xs">
+            <div className="flex items-center gap-3 mb-5">
+              <span
+                className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-serif font-bold text-lg"
+                style={{ background: "linear-gradient(135deg,#DB2777,#EC4899)" }}
+              >
+                C
+              </span>
+              <span className="text-2xl font-serif font-bold text-[#F9A8D4]">
+                Chidiogo
+              </span>
+            </div>
+            <p className="text-white/45 text-sm leading-relaxed max-w-xs">
               Multimedia storyteller and digital media specialist creating
               experiences that connect, engage, and inspire.
             </p>
           </div>
 
-          {/* Center - Quick Links */}
+          {/* Quick Links */}
           <div>
-            <h3 className="font-semibold text-neutral-800 mb-4 text-sm uppercase tracking-wider">
+            <h3 className="font-bold text-white text-[11px] uppercase tracking-[0.22em] mb-5">
               Quick Links
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {[
-                { label: "About", href: "/about" },
-                { label: "Projects", href: "/projects" },
-                { label: "Contact", href: "/contact" },
-                { label: "Resume", href: "/resume" },
+                { label: "Home",     href: "/#home"     },
+                { label: "About",    href: "/#about"    },
+                { label: "Projects", href: "/#projects" },
+                { label: "Contact",  href: "/#contact"  },
+                { label: "Resume",   href: "/resume"    },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <a
                     href={link.href}
-                    prefetch={true}
-                    className="text-neutral-500 hover:text-primary-500 transition-colors text-sm"
+                    className="text-white/45 hover:text-[#F9A8D4] transition-colors text-sm font-medium"
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Right - Social */}
+          {/* Connect */}
           <div>
-            <h3 className="font-semibold text-neutral-800 mb-4 text-sm uppercase tracking-wider">
+            <h3 className="font-bold text-white text-[11px] uppercase tracking-[0.22em] mb-5">
               Connect
             </h3>
-            <div className="flex gap-3">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="p-2.5 rounded-xl bg-white shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all"
-                aria-label="Email"
-              >
-                <Mail size={18} className="text-neutral-600" />
-              </a>
-              <a
-                href={siteConfig.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-white shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} className="text-neutral-600" />
-              </a>
-              <a
-                href={siteConfig.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-white shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all"
-                aria-label="Instagram"
-              >
-                <Instagram size={18} className="text-neutral-600" />
-              </a>
-              <a
-                href={siteConfig.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-white shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all"
-                aria-label="GitHub"
-              >
-                <Github size={18} className="text-neutral-600" />
-              </a>
+            <div className="flex gap-3 mb-6">
+              {[
+                { href: `mailto:${siteConfig.email}`,             icon: <Mail size={18}/>,      label: "Email"    },
+                { href: siteConfig.socials.linkedin, target: true, icon: <Linkedin size={18}/>,  label: "LinkedIn" },
+                { href: siteConfig.socials.instagram, target: true,icon: <Instagram size={18}/>, label: "Instagram"},
+                { href: siteConfig.socials.github,   target: true, icon: <Github size={18}/>,    label: "GitHub"   },
+              ].map(({ href, icon, label, target }) => (
+                <a
+                  key={label}
+                  href={href}
+                  {...(target ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  aria-label={label}
+                  className="w-11 h-11 rounded-xl bg-white/8 hover:bg-[#DB2777] flex items-center justify-center text-white/50 hover:text-white transition-all duration-200"
+                >
+                  {icon}
+                </a>
+              ))}
             </div>
+            <p className="text-white/35 text-xs">{siteConfig.location}</p>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 text-center">
-          <p className="text-neutral-400 text-sm">
+        {/* Bottom */}
+        <div className="mt-12 pt-8 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-white/25 text-sm">
             &copy; {new Date().getFullYear()} Chidiogo Mbama. All rights reserved.
+          </p>
+          <p className="text-white/25 text-xs">
+            Digital Media Specialist &amp; Multimedia Storyteller
           </p>
         </div>
       </div>

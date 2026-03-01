@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function ResumePage() {
-  redirect("/cv/Chidiogo_Mbama_CV.pdf");
+  redirect("/cv/CV  for Chidiogo Mbama.pdf");
 }

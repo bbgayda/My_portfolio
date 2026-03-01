@@ -2,118 +2,180 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+/* ============================================================
+   PINK DESIGN SYSTEM
+   Primary       : #DB2777  (vibrant pink-600)
+   Hover         : #BE185D  (pink-700)
+   Deep          : #9D174D  (pink-800)
+   Deeper        : #831843  (pink-900)
+   Darkest       : #500724  (pink-950)
+   Light bg      : #FDF2F8  (blush-100)
+   Very light bg : #FFF0F7  (blush-50)
+   Accent light  : #F9A8D4  (pink-300, used on dark sections)
+   Mid blush     : #FCE7F3  (pink-100)
+   ============================================================ */
 
-  body {
-    @apply bg-white text-gray-900 font-sans antialiased;
-  }
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-neutral-900 font-sans antialiased; }
 }
 
 @layer components {
-  /* Card - clean, minimal, shadow-based */
+
+  /* ── Layout ─────────────────────────────────── */
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 max-w-7xl mx-auto;
+  }
+  .section-gap { @apply py-20 md:py-28; }
+
+  /* ── Oval / Pill badges ─────────────────────── */
+  .badge-pill-white {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 2.5px solid rgba(255,255,255,0.85); border-radius: 9999px;
+    padding: .55rem 2.25rem;
+    font-size: .75rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: rgba(255,255,255,.92);
+  }
+  .badge-pill-purple {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 2.5px solid #DB2777; border-radius: 9999px;
+    padding: .55rem 2.25rem;
+    font-size: .75rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: #DB2777;
+  }
+  .badge-pill-dark {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 2.5px solid #DB2777; border-radius: 9999px;
+    padding: .55rem 2.25rem;
+    font-size: .75rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: #DB2777;
+  }
+  .badge-pill-navy {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 2.5px solid rgba(255,255,255,.7); border-radius: 9999px;
+    padding: .55rem 2.25rem;
+    font-size: .75rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: rgba(255,255,255,.88);
+  }
+  .badge-pill-light {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 2.5px solid rgba(255,255,255,.6); border-radius: 9999px;
+    padding: .55rem 2.25rem;
+    font-size: .75rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: rgba(255,255,255,.85);
+  }
+
+  /* ── Cards ──────────────────────────────────── */
   .card {
-    @apply bg-white rounded-2xl shadow-soft p-8 transition-all duration-300
-           hover:shadow-soft-lg hover:-translate-y-1;
+    @apply bg-white rounded-2xl p-8 transition-all duration-300;
+    box-shadow: 0 4px 30px rgba(0,0,0,.08);
+  }
+  .card:hover {
+    box-shadow: 0 12px 50px rgba(219,39,119,.18);
+    transform: translateY(-4px);
+  }
+  .card-dark {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    @apply rounded-2xl p-6 transition-all duration-300;
+  }
+  .card-dark:hover {
+    background: rgba(255,255,255,.14);
+    transform: translateY(-4px);
   }
 
-  /* Glassmorphism */
-  .glass {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
+  /* ── Glass ───────────────────────────────────── */
+  .glass       { background: rgba(255,255,255,.70); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .glass-strong{ background: rgba(253,242,248,.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 
-  .glass-strong {
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-  }
-
-  .glass-card {
-    @apply glass rounded-2xl p-6 transition-all duration-300
-           hover:-translate-y-1 hover:shadow-soft-lg;
-  }
-
-  /* Gradient text */
+  /* ── Gradient text ───────────────────────────── */
   .gradient-text {
-    @apply bg-gradient-to-r from-primary-500 to-accent-500 bg-clip-text text-transparent;
+    background: linear-gradient(135deg, #DB2777 0%, #EC4899 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
 
-  /* Gradient background */
-  .gradient-bg {
-    @apply bg-gradient-to-r from-primary-500 to-accent-500;
-  }
+  /* ── Gradient bg ─────────────────────────────── */
+  .gradient-bg        { background: linear-gradient(135deg, #DB2777 0%, #EC4899 100%); }
+  .gradient-bg-subtle { background: linear-gradient(135deg, #FDF2F8 0%, #FFFFFF 60%, #FFF0F7 100%); }
 
-  /* Soft gradient background for hero sections */
-  .gradient-bg-soft {
-    @apply bg-gradient-to-br from-primary-50 via-white to-accent-50;
-  }
-
-  .gradient-bg-subtle {
-    background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 50%, #faf5ff 100%);
-  }
-
-  /* Button styles */
-  .btn-gradient {
-    @apply gradient-bg text-white px-8 py-4 rounded-full font-medium transition-all duration-300
-           hover:shadow-soft-lg hover:scale-105 active:scale-95;
-  }
-
-  .btn-glass {
-    @apply glass px-8 py-4 rounded-full font-medium transition-all duration-300
-           hover:shadow-soft hover:scale-105 active:scale-95;
-  }
-
+  /* ── Buttons ─────────────────────────────────── */
   .btn-primary {
-    @apply inline-flex items-center gap-2 gradient-bg text-white px-8 py-3.5 rounded-full
-           font-medium transition-all duration-300 hover:shadow-soft-lg hover:scale-105 active:scale-95;
+    display: inline-flex; align-items: center; gap: .5rem;
+    background-color: #DB2777; color: white;
+    padding: .875rem 2rem; border-radius: 9999px;
+    font-weight: 600; font-size: .875rem;
+    border: 2px solid #DB2777; transition: all .3s;
   }
+  .btn-primary:hover  { background-color: #BE185D; border-color: #BE185D; box-shadow: 0 8px 30px rgba(219,39,119,.35); transform: scale(1.04); }
+  .btn-primary:active { transform: scale(.96); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: .5rem;
+    border: 2px solid #DB2777; color: #DB2777;
+    padding: .75rem 2rem; border-radius: 9999px;
+    font-weight: 600; font-size: .875rem;
+    background: transparent; transition: all .3s;
+  }
+  .btn-outline:hover  { background-color: #DB2777; color: white; transform: scale(1.04); }
+  .btn-outline:active { transform: scale(.96); }
+
+  .btn-outline-white {
+    display: inline-flex; align-items: center; gap: .5rem;
+    border: 2px solid white; color: white;
+    padding: .75rem 2rem; border-radius: 9999px;
+    font-weight: 600; font-size: .875rem;
+    background: transparent; transition: all .3s;
+  }
+  .btn-outline-white:hover  { background-color: white; color: #DB2777; transform: scale(1.04); }
+  .btn-outline-white:active { transform: scale(.96); }
 
   .btn-secondary {
-    @apply inline-flex items-center gap-2 bg-white shadow-soft text-neutral-700 px-8 py-3.5
-           rounded-full font-medium transition-all duration-300 hover:shadow-soft-lg hover:scale-105 active:scale-95;
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: white; color: #374151;
+    padding: .875rem 2rem; border-radius: 9999px;
+    font-weight: 600; font-size: .875rem;
+    box-shadow: 0 4px 30px rgba(0,0,0,.08);
+    border: 2px solid transparent; transition: all .3s;
   }
+  .btn-secondary:hover  { box-shadow: 0 10px 50px rgba(219,39,119,.18); transform: scale(1.04); }
+  .btn-secondary:active { transform: scale(.96); }
 
-  /* Section spacing */
-  .section-padding {
-    @apply px-6 md:px-12 lg:px-24 max-w-7xl mx-auto;
+  .btn-ghost-white {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(255,255,255,.15); color: white;
+    padding: .875rem 2rem; border-radius: 9999px;
+    font-weight: 600; font-size: .875rem;
+    border: 2px solid rgba(255,255,255,.35); transition: all .3s;
+    backdrop-filter: blur(8px);
   }
+  .btn-ghost-white:hover  { background: rgba(255,255,255,.28); transform: scale(1.04); }
+  .btn-ghost-white:active { transform: scale(.96); }
+}
 
-  .section-gap {
-    @apply py-20 md:py-28;
-  }
+/* ── Form input ────────────────────────────────── */
+.form-input {
+  width: 100%; padding: .75rem 1rem;
+  border-radius: .75rem; border: 1.5px solid #FBCFE8;
+  background: white; font-size: .875rem; transition: all .2s; outline: none;
+}
+.form-input:focus {
+  border-color: #DB2777;
+  box-shadow: 0 0 0 3px rgba(219,39,119,.15);
+}
 
-  /* Floating blur circles */
-  .blur-circle {
-    @apply absolute rounded-full blur-3xl opacity-30 animate-float;
-  }
+/* ── Warm divider ─────────────────────────────── */
+.divider-warm {
+  height: 4px;
+  background: linear-gradient(90deg, #DB2777 0%, #EC4899 50%, #F9A8D4 100%);
+}
+
+/* ── Float animation ──────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px);  }
+  50%       { transform: translateY(-12px); }
 }
 
 @layer utilities {
-  .animation-delay-2000 {
-    animation-delay: 2s;
-  }
-
-  .animation-delay-4000 {
-    animation-delay: 4s;
-  }
-}
-
-/* Animations */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px);
-  }
-  25% {
-    transform: translateY(-20px) translateX(10px);
-  }
-  50% {
-    transform: translateY(-10px) translateX(-10px);
-  }
-  75% {
-    transform: translateY(-15px) translateX(5px);
-  }
+  .animation-delay-2000 { animation-delay: 2s; }
+  .animation-delay-4000 { animation-delay: 4s; }
 }

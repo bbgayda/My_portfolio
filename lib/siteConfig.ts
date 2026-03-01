@@ -8,9 +8,9 @@ export const siteConfig = {
   phone: "08027291641",
   location: "Lekki, Lagos, Nigeria",
   socials: {
-    linkedin: "https://linkedin.com/in/chidiogombama",
+    linkedin: "https://www.linkedin.com/in/chidiogo-mbama-153630270/",
     instagram: "https://instagram.com/chidiogombama",
-    github: "https://github.com/chidiogombama",
+    github: "https://github.com/bbgayda",
   },
   education: {
     school: "Pan Atlantic University",
@@ -19,10 +19,11 @@ export const siteConfig = {
     level: "300 Level",
     cgpa: "4.80/5.00",
   },
+  // Anchor-based nav for single-page scroll experience
   nav: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Projects", href: "/projects" },
-    { label: "Contact", href: "/contact" },
+    { label: "Home",       href: "/#home" },
+    { label: "About",      href: "/#about" },
+    { label: "Projects",   href: "/#projects" },
+    { label: "Contact",    href: "/#contact" },
   ],
 };
